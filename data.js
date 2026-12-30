@@ -294,4 +294,5 @@ const HELP_DICTIONARY = {
     example: "Combinar Bono Auto desde el rango Rubí/Esmeralda con viajes internacionales anuales eleva la retención de líderes por encima del 85%.",
     formula: "Incentivo_Liderazgo <= Fondo_Global_Liderazgo (% CV)"
   }
+};
 
