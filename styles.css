@@ -948,3 +948,213 @@ body {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+/* ==========================================================================
+   PASO 06: VISOR EJECUTIVO DUAL, ÁRBOL DE RED Y ESTILOS DE IMPRESIÓN PDF
+   ========================================================================== */
+
+.step-tabs {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.step-tab.tab-highlight {
+  color: var(--text-primary);
+  border-left: 1px solid var(--text-primary);
+  background: #141414;
+}
+
+.step-tab.tab-highlight.active {
+  background: var(--text-primary);
+  color: var(--bg-void);
+}
+
+.btn-generate-master {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.2rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.master-dialog {
+  max-width: 1120px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.master-header-bar {
+  padding: 1rem 1.25rem;
+  margin-bottom: 0;
+  background: var(--bg-elevated);
+  flex-wrap: wrap;
+}
+
+.master-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.doc-version-switcher {
+  display: flex;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-void);
+}
+
+.doc-ver-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  padding: 0.4rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.doc-ver-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-void);
+}
+
+.master-doc-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+  background: var(--bg-void);
+}
+
+.doc-cover-banner {
+  border: 1px solid var(--text-primary);
+  background: var(--bg-panel);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.doc-cover-banner h4 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin-top: 0.25rem;
+}
+
+.doc-seal-box {
+  border: 1px solid var(--border-strong);
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: right;
+  background: var(--bg-void);
+}
+
+.doc-section {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  padding: 1.15rem;
+  margin-bottom: 1.15rem;
+}
+
+.doc-section h5 {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ways-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.way-card, .justification-card {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-void);
+  padding: 0.85rem;
+}
+
+.way-card strong, .justification-card strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-bottom: 0.35rem;
+}
+
+.way-card p, .justification-card p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.justification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tree-svg-container {
+  background: var(--bg-void);
+  border: 1px solid var(--border-subtle);
+  padding: 1rem;
+  overflow-x: auto;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .step-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ways-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* MODO IMPRESIÓN / EXPORTACIÓN PDF EJECUTIVA */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #masterPlanModal, #masterPlanModal * {
+    visibility: visible;
+  }
+  #masterPlanModal {
+    position: absolute;
+    inset: 0;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    display: block !important;
+    padding: 0;
+  }
+  .master-dialog {
+    max-width: 100%;
+    max-height: none;
+    border: none;
+    background: #FFFFFF !important;
+  }
+  .master-header-actions {
+    display: none !important;
+  }
+  .master-header-bar, .master-doc-body, .doc-cover-banner, .doc-section, .way-card, .justification-card, .doc-seal-box, .tree-svg-container {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #CCCCCC !important;
+  }
+  .way-card p, .justification-card p, .step-badge {
+    color: #222222 !important;
+  }
+  .palantir-table th {
+    background: #F3F4F6 !important;
+    color: #000000 !important;
+  }
+  .palantir-table td {
+    color: #000000 !important;
+    border-color: #CCCCCC !important;
+  }
+}
