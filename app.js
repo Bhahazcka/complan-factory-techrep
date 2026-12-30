@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     binaryCycleBonus: 10,
     matchingBonus: 10,
     leadershipPoolBonus: 3,
-    levels:,
+        levels: new Array(8, 6, 5, 4, 3, 1, 1),
     initialDistributors: 50,
     monthlyGrowthRate: 14,
     monthlyChurnRate: 8,
