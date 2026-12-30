@@ -57,7 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // MODO OPERATIVO: DISEÑAR PLAN VS AUDITAR EMPRESA EXISTENTE
   const btnModeCreate = document.getElementById("btnModeCreate");
   const btnModeAudit = document.getElementById("btnModeAudit");
 
@@ -75,7 +74,6 @@ document.addEventListener("DOMContentLoaded", () => {
     VoiceAssistant.speak("Modo Auditoría de Empresa Existente activado. Ingresa los porcentajes y precios de la empresa que deseas evaluar para detectar riesgos financieros o piramidales.");
   });
 
-  // ACORDEÓN DE MATRICES CON EXPLICACIÓN AUTOMÁTICA EN VOZ
   const accordionItems = document.querySelectorAll(".accordion-item");
   accordionItems.forEach(item => {
     const header = item.querySelector(".accordion-header");
@@ -101,7 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
-
   document.querySelectorAll(".btn-listen-matrix").forEach(btn => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -125,7 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // NAVEGACIÓN DE PESTAÑAS
   const stepTabs = document.querySelectorAll(".step-tab");
   const tabContents = document.querySelectorAll(".tab-content");
 
@@ -140,7 +136,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // MODAL EXPLICATIVO CON VOZ PARA CADA CAMPO
   const helpModal = document.getElementById("helpModal");
   const modalCategory = document.getElementById("modalCategory");
   const modalTitle = document.getElementById("modalTitle");
@@ -187,7 +182,6 @@ document.addEventListener("DOMContentLoaded", () => {
   helpModal.addEventListener("click", (e) => {
     if (e.target === helpModal) closeHelpModal();
   });
-  // CAMBIO DE PAÍS / MONEDA / PRESET FISCAL
   const countrySelect = document.getElementById("countryTaxPreset");
   countrySelect.addEventListener("change", () => {
     const preset = TAX_PRESETS[countrySelect.value];
@@ -205,7 +199,6 @@ document.addEventListener("DOMContentLoaded", () => {
     recalculateAll();
   });
 
-  // SINCRONIZACIÓN DE INPUTS Y SLIDERS
   function bindNumericInput(id, stateKey, displayId = null, suffix = "") {
     const el = document.getElementById(id);
     if (!el) return;
@@ -263,7 +256,6 @@ document.addEventListener("DOMContentLoaded", () => {
     recalculateAll();
   });
 
-  // INPUTS DE LA ENTREVISTA CONSULTIVA (PASO 06)
   document.getElementById("clientCompanyName").addEventListener("input", (e) => {
     state.clientCompanyName = e.target.value;
   });
@@ -290,7 +282,6 @@ document.addEventListener("DOMContentLoaded", () => {
       recalculateAll();
     });
   });
-  // RENDERIZADO DE GRÁFICO SVG A 36 MESES
   function renderProjectionChart(timeline) {
     const wrapper = document.getElementById("projectionChartWrapper");
     if (!wrapper || !timeline.length) return;
@@ -392,7 +383,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("simNetCheck").textContent = formatMoney(distSim.netCheck);
   }
 
-  // VISOR EJECUTIVO DUAL (PASO 06)
   const masterModal = document.getElementById("masterPlanModal");
   const masterContent = document.getElementById("masterPlanContent");
   const btnVerCommercial = document.getElementById("btnVerCommercial");
@@ -470,6 +460,8 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCurrencyLabels();
   recalculateAll();
 });
+
+
 
 
 
