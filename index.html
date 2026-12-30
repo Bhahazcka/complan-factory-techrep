@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="Fábrica de Planes de Compensación - Simulador Actuarial y Auditor Legal MLM bajo normas WFDSA y FTC por TechRep SRL">
+  <title>Fábrica de Planes de Compensación | TechRep SRL</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE TELEMETRÍA Y MARCA -->
+  <header class="palantir-header">
+    <div class="header-left">
+      <div class="brand-logo" aria-label="TechRep SRL Logo">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
+          <rect x="1" y="1" width="38" height="38" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M8 12H32M20 12V30M12 20H28M12 20V28H17M28 20V25C28 26.6569 26.6569 28 25 28H23" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square"/>
+          <circle cx="20" cy="12" r="2.2" fill="#FFFFFF"/>
+          <circle cx="12" cy="20" r="1.8" fill="#FFFFFF"/>
+          <circle cx="28" cy="20" r="1.8" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div class="brand-titles">
+        <span class="brand-eyebrow">TECHREP SRL // MLM ACTUARIAL &amp; COMPLIANCE ENGINE</span>
+        <h1>Fábrica de Planes de Compensación</h1>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <!-- SELECTOR DE MODO OPERATIVO -->
+      <div class="mode-switcher" role="group" aria-label="Modo de operación">
+        <button type="button" class="mode-btn active" data-mode="create" id="btnModeCreate">
+          <span class="status-dot"></span> DISEÑAR PLAN NUEVO
+        </button>
+        <button type="button" class="mode-btn" data-mode="audit" id="btnModeAudit">
+          <span class="status-dot"></span> AUDITAR EMPRESA EXISTENTE
+        </button>
+      </div>
+
+      <!-- CONTROL MAESTRO DE VOZ LATINA -->
+      <div class="voice-controls" id="voiceControlBar">
+        <button type="button" class="voice-btn active" id="btnToggleVoice" title="Activar o silenciar asistente de voz">
+          <span class="voice-wave" id="voiceWaveIcon">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span id="voiceStatusLabel">VOZ ACTIVA</span>
+        </button>
+        <button type="button" class="voice-icon-btn" id="btnReplayVoice" title="Repetir última explicación">↻</button>
+        <button type="button" class="voice-icon-btn" id="btnStopVoice" title="Detener audio">■</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER DE ASISTENTE DE VOZ EN TIEMPO REAL -->
+  <section class="voice-teleprompter" id="voiceTeleprompter" aria-live="polite">
+    <div class="teleprompter-tag">GUÍA DE VOZ // ASISTENTE ACTUARIAL</div>
+    <p class="teleprompter-text" id="teleprompterText">
+      Bienvenido a la Fábrica de Planes de Compensación. Comienza desplegando una de las cinco matrices estructurales para escuchar cómo funciona en Latinoamérica y elegir la arquitectura ideal para tu empresa.
+    </p>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="workspace-grid">
+
+    <!-- COLUMNA IZQUIERDA: CONFIGURACIÓN Y ACORDEÓN DE MATRICES -->
+    <div class="config-column">
+
+      <!-- PASO 1: ACORDEÓN DE SELECCIÓN DE MATRIZ -->
+      <section class="panel-card" id="stepMatrixSection">
+        <div class="panel-header">
+          <div>
+            <span class="step-badge">PASO 01 // ARQUITECTURA ESTRUCTURAL</span>
+            <h2>Selecciona el Tipo de Matriz de Compensación</h2>
+          </div>
+          <button type="button" class="help-trigger" data-help="matriz_general">
+            <span>?</span> EXPLICAR MATRICES
+          </button>
+        </div>
+
+        <p class="panel-subtitle">
+          Despliega cada opción para escuchar su explicación detallada, reglas de negocio y casos reales en Latinoamérica antes de seleccionarla.
+        </p>
+
+        <div class="matrix-accordion" id="matrixAccordion">
+          <!-- MATRIZ 1: UNINIVEL -->
+          <div class="accordion-item active" data-matrix="unilevel">
+            <button type="button" class="accordion-header" aria-expanded="true">
+              <div class="acc-title-group">
+                <span class="acc-code">M-01</span>
+                <div>
+                  <strong>Matriz Uninivel (Unilevel + Compresión Dinámica)</strong>
+                  <small>Anchura infinita · Profundidad controlada (5 a 9 niveles)</small>
+                </div>
+              </div>
+              <div class="acc-actions">
+                <span class="selected-pill">SELECCIONADA</span>
+                <span class="acc-chevron">▾</span>
+              </div>
+            </button>
+            <div class="accordion-body">
+              <div class="matrix-brief-grid">
+                <div class="brief-box">
+                  <span class="brief-label">¿CÓMO FUNCIONA?</span>
+                  <p>Todos tus patrocinados directos van en tu primer nivel sin límite de ancho. Cobras porcentajes por niveles de profundidad (ej. Nivel 1 al 7). Con <strong>Compresión Dinámica</strong>, si alguien no compra en el mes, los activos de abajo suben automáticamente para que no pierdas comisiones.</p>
+                </div>
+                <div class="brief-box">
+                  <span class="brief-label">EJEMPLOS REALES EN LATAM</span>
+                  <p><strong>Natura, Yanbal, FuXion, Omnilife (base).</strong> Ideal para empresas con productos de consumo masivo y recompra mensual recurrente (nutrición, cosmética, hogar).</p>
+                </div>
+                <div class="brief-box">
+                  <span class="brief-label">FORTALEZA VS. RIESGO</span>
+                  <p><strong>Fortaleza:</strong> Fácil de entender y 100% legal ante la WFDSA.<br><strong>Riesgo:</strong> Si sumas más del 45% del valor comisionable en niveles profundos, la empresa pierde margen.</p>
+                </div>
+              </div>
+              <div class="accordion-footer-bar">
+                <button type="button" class="btn-secondary btn-listen-matrix" data-matrix-voice="unilevel">🔊 ESCUCHAR EXPLICACIÓN COMPLETA</button>
+                <button type="button" class="btn-primary btn-select-matrix" data-select-matrix="unilevel">USAR MATRIZ UNINIVEL</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MATRIZ 2: BINARIO HÍBRIDO -->
+          <div class="accordion-item" data-matrix="binary">
+            <button type="button" class="accordion-header" aria-expanded="false">
+              <div class="acc-title-group">
+                <span class="acc-code">M-02</span>
+                <div>
+                  <strong>Matriz Binaria Híbrida (2 Equipos + Pierna de Pago)</strong>
+                  <small>2 Piernas (Izquierda / Derecha) · Derrame (Spillover)</small>
+                </div>
+              </div>
+              <div class="acc-actions">
+                <span class="selected-pill">SELECCIONADA</span>
+                <span class="acc-chevron">▾</span>
+              </div>
+            </button>
+            <div class="accordion-body">
+              <div class="matrix-brief-grid">
+                <div class="brief-box">
+                  <span class="brief-label">¿CÓMO FUNCIONA?</span>
+                  <p>Cada distribuidor solo tiene dos espacios frontales (Izquierda y Derecha). Los nuevos inscritos caen debajo por <strong>derrame (spillover)</strong>. Se paga un porcentaje (10% a 20%) sobre el volumen de la <strong>pierna menor (pierna de pago)</strong>.</p>
+                </div>
+                <div class="brief-box">
+                  <span class="brief-label">EJEMPLOS REALES EN LATAM</span>
+                  <p><strong>Teoma, Vida Divina, Jeunesse, Immunotec (híbrido).</strong> Muy usado en lanzamientos rápidos en Bolivia y Perú por el trabajo en equipo que genera el derrame.</p>
+                </div>
+                <div class="brief-box">
+                  <span class="brief-label">FORTALEZA VS. RIESGO</span>
+                  <p><strong>Fortaleza:</strong> Crecimiento explosivo y sinergia.<br><strong>Riesgo:</strong> Peligro extremo de <em>over-payout</em> si no pones topes semanales (Cycle Caps) y regla de equilibrio.</p>
+                </div>
+              </div>
+              <div class="accordion-footer-bar">
+                <button type="button" class="btn-secondary btn-listen-matrix" data-matrix-voice="binary">🔊 ESCUCHAR EXPLICACIÓN COMPLETA</button>
+                <button type="button" class="btn-primary btn-select-matrix" data-select-matrix="binary">USAR MATRIZ BINARIA</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MATRIZ 3: MATRIZ FORZADA -->
+          <div class="accordion-item" data-matrix="forced">
+            <button type="button" class="accordion-header" aria-expanded="false">
+              <div class="acc-title-group">
+                <span class="acc-code">M-03</span>
+                <div>
+                  <strong>Matriz Forzada (Ancho x Profundidad Fijos: ej. 3x7 o 5x5)</strong>
+                  <small>Llenado automático de izquierda a derecha · Capacidad finita</small>
+                </div>
+              </div>
+              <div class="acc-actions">
+                <span class="selected-pill">SELECCIONADA</span>
+                <span class="acc-chevron">▾</span>
+              </div>
+            </button>
+            <div class="accordion-body">
+              <div class="matrix-brief-grid">
+                <div class="brief-box">
+                  <span class="brief-label">¿CÓMO FUNCIONA?</span>
