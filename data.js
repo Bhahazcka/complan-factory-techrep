@@ -1,3 +1,94 @@
+/* ==========================================================================
+   BASE DE CONOCIMIENTO ACTUARIAL, FISCAL Y PEDAGÓGICA (LATAM / BOLIVIA)
+   Fábrica de Planes de Compensación - By TechRep SRL (2027)
+   ========================================================================== */
+
+const TAX_PRESETS = {
+  BO_BOB: { label: "Bolivia (Bs)", currency: "Bs", exchangeRate: 6.96, corpTax: 16.0, withholding: 15.5, notes: "Régimen General Bolivia: IVA 13% + IT 3%. Retención del 15.5% si el distribuidor no emite factura." },
+  BO_USD: { label: "Bolivia ($us)", currency: "$us", exchangeRate: 1.0, corpTax: 16.0, withholding: 15.5, notes: "Cálculo dolarizado bajo normativa tributaria de Bolivia (IVA 13% + IT 3% + Retención 15.5%)." },
+  INT_USD: { label: "Internacional (USD)", currency: "USD", exchangeRate: 1.0, corpTax: 12.0, withholding: 10.0, notes: "Estándar internacional en Dólares Americanos con carga impositiva editable." },
+  PE_PEN: { label: "Perú (PEN)", currency: "S/", exchangeRate: 3.75, corpTax: 18.0, withholding: 8.0, notes: "Perú: IGV 18% y retención de cuarta categoría del 8% sobre recibos por honorarios." },
+  CO_COP: { label: "Colombia (COP)", currency: "COP", exchangeRate: 4150, corpTax: 19.0, withholding: 11.0, notes: "Colombia: IVA 19%, retención en la fuente 11% y cumplimiento de Ley 1700 de Multinivel." },
+  MX_MXN: { label: "México (MXN)", currency: "MXN", exchangeRate: 19.50, corpTax: 16.0, withholding: 10.0, notes: "México: IVA 16% y retención de ISR según tabla de asimilados o actividad empresarial." }
+};
+
+const MATRIX_VOICE_SCRIPTS = {
+  unilevel: "Matriz Uninivel con Compresión Dinámica. En este modelo puedes inscribir a todas las personas que quieras en tu primera línea sin límite de ancho, y cobras porcentajes por profundidad, generalmente de cinco a nueve niveles. Es el plan más usado en Latinoamérica por gigantes como Natura, Yanbal y FuXion porque es transparente, fomenta la venta de productos de consumo masivo y cumple fácilmente con las normas de la WFDSA. Su regla de oro es activar la Compresión Dinámica para que los distribuidores inactivos no bloqueen tus comisiones.",
+  binary: "Matriz Binaria Híbrida. Aquí cada distribuidor solo tiene dos equipos: izquierda y derecha. Cuando tu patrocinador inscribe gente nueva, cae debajo de ti por derrame, generando mucha sinergia y velocidad. Cobras un porcentaje sobre el volumen de tu pierna menor, llamada pierna de pago. Empresas como Teoma y Vida Divina la usan con éxito en Bolivia y Perú. Eso sí, requiere candados financieros estrictos como topes semanales y reglas de equilibrio para evitar que la empresa pague más dinero del que ingresa.",
+  forced: "Matriz Forzada. Esta estructura tiene un ancho y una profundidad fijos, por ejemplo tres por siete, donde solo caben tres personas en tu primer nivel y el sistema rellena automáticamente los espacios vacíos de izquierda a derecha. Se usa mucho en clubes de compras y servicios digitales con cuotas mensuales bajas. Su ventaja es que tiene un techo matemático exacto que protege la caja de la empresa, pero exige buenos bonos de patrocinio directo para evitar que la gente se quede sentada esperando derrame.",
+  breakaway: "Plan Escalonado por Ruptura o Breakaway. Es el estándar histórico de corporaciones como Herbalife, Amway y Oriflame. A medida que tu equipo vende más, subes de escalón porcentual y cobras la diferencia entre tu nivel y el de tus distribuidores. Cuando un líder de tu red alcanza el rango máximo, se independiza de tu grupo personal y pasas a cobrar regalías generacionales profundas. Es el modelo más sólido a largo plazo, ideal para fuerzas de ventas enfocadas en facturación alta.",
+  hybrid: "Plan Híbrido Moderno. Combina lo mejor de dos mundos: utiliza bonos rápidos y estructura binaria para premiar las primeras compras y dar velocidad al arranque, pero paga las recompras mensuales mediante una matriz uninivel con compresión dinámica y bonos de igualación. Empresas como Hinode en Brasil y Latinoamérica popularizaron este modelo porque retiene tanto al vendedor rápido como al constructor de redes a largo plazo. Requiere un Pool Cap global bien calibrado."
+};
+
+const HELP_DICTIONARY = {
+  matriz_general: {
+    category: "ARQUITECTURA ESTRUCTURAL",
+    title: "¿Qué es la Matriz de Compensación?",
+    explanation: "La matriz es el plano arquitectónico que define cómo se acomodan los distribuidores en tu red y cómo viaja el dinero desde cada venta hacia arriba. Elegir la matriz correcta depende de tu tipo de producto y velocidad de expansión.",
+    example: "Si vendes suplementos o cosméticos de recompra mensual en Bolivia, una Matriz Uninivel o Híbrida te dará estabilidad. Si buscas expansión explosiva con paquetes de inicio, el Binario Híbrido es más agresivo.",
+    formula: "Sostenibilidad = (Estructura de Red) + (Candados de Pago) <= Pool Cap Global"
+  },
+  economia_general: {
+    category: "INGENIERÍA ECONÓMICA Y TRIBUTARIA",
+    title: "Precio, Puntos (CV) e Impuestos",
+    explanation: "El error número uno de las empresas nuevas en Bolivia es pagar comisiones sobre el precio facturado con impuestos incluidos. Las comisiones siempre deben calcularse sobre el Valor Comisionable (CV), después de descontar impuestos y costo del producto.",
+    example: "Si vendes un frasco a 250 Bs con factura en Bolivia, primero se restan IVA e IT (16%). Sobre el saldo neto se fija el CV (ej. 200 CV) para repartir bonos sin descapitalizar la empresa.",
+    formula: "Utilidad Neta = Precio Distribuidor - Impuestos - Costo Producto - Comisiones Reales"
+  },
+  countryTaxPreset: {
+    category: "RÉGIMEN TRIBUTARIO",
+    title: "País, Moneda y Carga Fiscal",
+    explanation: "Selecciona el país y moneda base de operación. En Bolivia, toda venta formal paga 13% de IVA y 3% de IT (16% combinado), además de retenciones si el distribuidor cobra comisiones sin emitir factura.",
+    example: "En Bolivia, si un líder gana 1.000 Bs en comisiones y no tiene NIT activo para darte factura, tu empresa debe retenerle por ley el 15.5% (12.5% IUE + 3% IT) y pagarle 845 Bs líquidos.",
+    formula: "Comisión Líquida = Comisión Bruta × (1 - % Retención)"
+  },
+  exchangeRate: {
+    category: "MULTIMONEDA",
+    title: "Tipo de Cambio Referencial",
+    explanation: "Permite convertir todos los valores financieros y comisiones entre moneda local y Dólares Americanos para proyectar expansión internacional o comparar costos de importación.",
+    example: "En Bolivia el tipo de cambio oficial referencial es 6.96 Bs por dólar, pero puedes ajustarlo si importas materia prima a un costo financiero distinto.",
+    formula: "Monto USD = Monto Moneda Local / Tipo de Cambio"
+  },
+  retailPrice: {
+    category: "MARGEN COMERCIAL",
+    title: "Precio Público Sugerido (PVP)",
+    explanation: "Es el precio final al que el distribuidor vende el producto a un cliente externo no afiliado. La diferencia entre el PVP y el Precio Distribuidor es la ganancia inmediata por venta directa.",
+    example: "Si el distribuidor compra un colágeno a 250 Bs y lo vende al público en 350 Bs, gana 100 Bs directos en su bolsillo (40% de retorno sobre su compra).",
+    formula: "Ganancia Venta Directa = PVP - Precio Distribuidor"
+  },
+  distributorPrice: {
+    category: "BASE DE FACTURACIÓN",
+    title: "Precio Distribuidor (Mayorista)",
+    explanation: "Es el monto real que ingresa a la caja de tu empresa cuando un afiliado compra producto. Sobre este valor se calculan los impuestos corporativos y se asigna el puntaje comisionable.",
+    example: "Un paquete mensual de 250 Bs o 700 Bs es el precio mayorista que paga el socio activo.",
+    formula: "Ingreso Bruto Empresa = Unidades Vendidas × Precio Distribuidor"
+  },
+  productCogs: {
+    category: "COSTO OPERATIVO",
+    title: "Costo Real de Producto + Logística (COGS)",
+    explanation: "Incluye fabricación, envase, etiquetas, registro sanitario, importación y envío base. En multinivel, el costo del producto no debe superar el 20% a 25% del precio distribuidor para dejar margen sano a la red.",
+    example: "Si vendes un producto en 250 Bs, su costo puesto en almacén debería rondar entre 45 Bs y 60 Bs.",
+    formula: "Margen Bruto Producto = Precio Distribuidor - COGS"
+  },
+  cvRatio: {
+    category: "PUNTAJE COMISIONABLE",
+    title: "Ratio de Valor Comisionable (CV %)",
+    explanation: "Es el porcentaje del Precio Distribuidor que se convierte en puntos pagables (CV). Reducir ligeramente el CV frente al precio en dinero protege a la empresa contra la inflación y los impuestos.",
+    example: "Si el producto cuesta 250 Bs y tu Ratio CV es 80%, el producto genera 200 CV. Todos los bonos (10%, 8%, 5%) se calculan sobre esos 200 CV, no sobre los 250 Bs.",
+    formula: "CV = Precio Distribuidor × (Ratio CV / 100)"
+  },
+  corpTaxRate: {
+    category: "IMPUESTOS CORPORATIVOS",
+    title: "Carga Tributaria de la Empresa (IVA + IT)",
+    explanation: "Porcentaje de impuestos directos sobre la facturación que la empresa debe reservar para el fisco antes de repartir utilidades.",
+    example: "En Bolivia corresponde al 13% de IVA más 3% de IT (16%). En Perú es 18% de IGV y en Colombia 19% de IVA.",
+    formula: "Impuesto Corporativo = Precio Distribuidor × (% Impuesto / 100)"
+  },
+  withholdingTaxRate: {
+    category: "RETENCIONES LEGALES",
+    title: "Retención a Distribuidores sin Factura",
+    explanation: "Cuando pagas comisiones a distribuidores independientes que no emiten factura legal, la empresa actúa como agente de retención tributaria.",
+    example: "En Bolivia se retiene 12.5% de IUE más 3% de IT (15.5% total). Si el distribuidor entrega factura con su NIT, recibe el 100% de su comisión bruta.",
     formula: "Retención = Comisión Bruta × (% Retención / 100)"
   },
   starterKitPrice: {
@@ -155,3 +246,4 @@
     formula: "Red_Nivel_n = Directos × (Duplicación ^ (n - 1))"
   }
 };
+
