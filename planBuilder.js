@@ -281,3 +281,88 @@ const MasterPlanBuilder = (() => {
         </div>
       `;
     }
+    // VERSIÓN B: MEMORIA ACTUARIAL, FINANCIERA Y LEGAL PARA DIRECTIVOS
+    const justCards = justifications.map(j => `
+      <div class="justification-card">
+        <strong>${j.title}</strong>
+        <p>${j.reason}</p>
+      </div>
+    `).join("");
+
+    return `
+      <div class="doc-cover-banner">
+        <div>
+          <span class="step-badge">MEMORIA TÉCNICA, ACTUARIAL Y CUMPLIMIENTO LEGAL // USO DIRECTIVO</span>
+          <h4>DICTAMEN DE INGENIERÍA MLM — ${company}</h4>
+        </div>
+        <div class="doc-seal-box">
+          <div>SCORE LEGAL WFDSA/FTC: ${compliance.score} / 100</div>
+          <div>PAYOUT REAL CAJA: ${unit.realPayoutPct.toFixed(1)}% CV</div>
+          <div>MARGEN NETO UNITARIO: ${unit.unitNetMarginPct.toFixed(1)}%</div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h5>01. JUSTIFICACIÓN ACTUARIAL Y LEGAL DE CADA DECISIÓN DEL PLAN</h5>
+        <div class="justification-list">${justCards}</div>
+      </div>
+
+      <div class="doc-section">
+        <h5>02. ESTRUCTURA DE COSTOS, IMPUESTOS Y CANDADOS FINANCIEROS POR UNIDAD</h5>
+        <div class="table-responsive">
+          <table class="palantir-table">
+            <thead>
+              <tr>
+                <th>CONCEPTO FINANCIERO</th>
+                <th>VALOR UNITARIO (${state.currency})</th>
+                <th>EQUIVALENTE USD</th>
+                <th>% SOBRE FACTURACIÓN</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Precio Distribuidor Facturado</td><td>${state.distributorPrice.toFixed(2)} ${state.currency}</td><td>${(state.distributorPrice / state.exchangeRate).toFixed(2)} USD</td><td>100.0%</td></tr>
+              <tr><td>Impuestos Corporativos (IVA/IT)</td><td>${unit.corpTaxAmount.toFixed(2)} ${state.currency}</td><td>${(unit.corpTaxAmount / state.exchangeRate).toFixed(2)} USD</td><td>${state.corpTaxRate.toFixed(1)}%</td></tr>
+              <tr><td>Costo de Producto + Logística (COGS)</td><td>${state.productCogs.toFixed(2)} ${state.currency}</td><td>${(unit.productCogs / state.exchangeRate).toFixed(2)} USD</td><td>${((state.productCogs / state.distributorPrice) * 100).toFixed(1)}%</td></tr>
+              <tr><td>Valor Comisionable Asignado (CV)</td><td>${unit.cv.toFixed(2)} CV</td><td>${(unit.cv / state.exchangeRate).toFixed(2)} USD</td><td>${state.cvRatio}%</td></tr>
+              <tr><td>Comisión Bruta Real Desembolsada (post-Breakage)</td><td>${unit.grossCommissionAmount.toFixed(2)} ${state.currency}</td><td>${(unit.grossCommissionAmount / state.exchangeRate).toFixed(2)} USD</td><td>${((unit.grossCommissionAmount / state.distributorPrice) * 100).toFixed(1)}%</td></tr>
+              <tr><td>Retención Fiscal Aplicada (Sin NIT)</td><td>${unit.withholdingAmount.toFixed(2)} ${state.currency}</td><td>${(unit.withholdingAmount / state.exchangeRate).toFixed(2)} USD</td><td>${state.withholdingTaxRate}% sobre comisión</td></tr>
+              <tr><td>UTILIDAD NETA EMPRESA (ANTES OPEX FIJO)</td><td>${unit.unitNetProfit.toFixed(2)} ${state.currency}</td><td>${(unit.unitNetProfit / state.exchangeRate).toFixed(2)} USD</td><td>${unit.unitNetMarginPct.toFixed(1)}%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h5>03. TABLA DE CALIBRACIÓN DE RANGOS Y LÍMITES DE RIESGO</h5>
+        <div class="table-responsive">
+          <table class="palantir-table">
+            <thead>
+              <tr>
+                <th>RANGO</th>
+                <th>PV REQ.</th>
+                <th>GV REQ.</th>
+                <th>LÍNEAS</th>
+                <th>TOPE PIERNA (${state.legBalanceRule}%)</th>
+                <th>NIVELES</th>
+                <th>MATCHING</th>
+                <th>PRESUPUESTO INCENTIVO</th>
+              </tr>
+            </thead>
+            <tbody>${ranksRows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildVoiceSummary(state, unit, compliance) {
+    const company = state.clientCompanyName || "tu empresa";
+    const names = RANK_TEMPLATES[state.rankNamingStyle] || RANK_TEMPLATES.gems;
+    return `Plan de compensación maestro generado para ${company}. Se ha diseñado una escalera de ocho rangos desde ${names[0]} hasta ${names[7]}, bajo estructura ${state.matrix}. El desembolso real proyectado de caja es del ${unit.realPayoutPct.toFixed(1)} por ciento sobre valor comisionable, protegiendo un margen neto unitario del ${unit.unitNetMarginPct.toFixed(1)} por ciento y alcanzando un índice de cumplimiento legal WFDSA de ${compliance.score} sobre cien puntos. Puedes alternar entre la versión comercial para tu red y la versión actuarial para directivos, o imprimirlo en PDF.`;
+  }
+
+  return {
+    generateMasterHTML,
+    buildVoiceSummary
+  };
+})();
