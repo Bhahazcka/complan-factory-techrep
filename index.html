@@ -12,7 +12,6 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR DE TELEMETRÍA Y MARCA -->
   <header class="palantir-header">
     <div class="header-left">
       <div class="brand-logo" aria-label="TechRep SRL Logo">
@@ -31,7 +30,6 @@
     </div>
 
     <div class="header-right">
-      <!-- SELECTOR DE MODO OPERATIVO -->
       <div class="mode-switcher" role="group" aria-label="Modo de operación">
         <button type="button" class="mode-btn active" data-mode="create" id="btnModeCreate">
           <span class="status-dot"></span> DISEÑAR PLAN NUEVO
@@ -41,7 +39,6 @@
         </button>
       </div>
 
-      <!-- CONTROL MAESTRO DE VOZ LATINA -->
       <div class="voice-controls" id="voiceControlBar">
         <button type="button" class="voice-btn active" id="btnToggleVoice" title="Activar o silenciar asistente de voz">
           <span class="voice-wave" id="voiceWaveIcon">
@@ -55,7 +52,6 @@
     </div>
   </header>
 
-  <!-- BANNER DE ASISTENTE DE VOZ EN TIEMPO REAL -->
   <section class="voice-teleprompter" id="voiceTeleprompter" aria-live="polite">
     <div class="teleprompter-tag">GUÍA DE VOZ // ASISTENTE ACTUARIAL</div>
     <p class="teleprompter-text" id="teleprompterText">
@@ -63,13 +59,8 @@
     </p>
   </section>
 
-  <!-- CONTENIDO PRINCIPAL -->
   <main class="workspace-grid">
-
-    <!-- COLUMNA IZQUIERDA: CONFIGURACIÓN Y ACORDEÓN DE MATRICES -->
     <div class="config-column">
-
-      <!-- PASO 1: ACORDEÓN DE SELECCIÓN DE MATRIZ -->
       <section class="panel-card" id="stepMatrixSection">
         <div class="panel-header">
           <div>
@@ -86,7 +77,6 @@
         </p>
 
         <div class="matrix-accordion" id="matrixAccordion">
-          <!-- MATRIZ 1: UNINIVEL -->
           <div class="accordion-item active" data-matrix="unilevel">
             <button type="button" class="accordion-header" aria-expanded="true">
               <div class="acc-title-group">
@@ -105,15 +95,15 @@
               <div class="matrix-brief-grid">
                 <div class="brief-box">
                   <span class="brief-label">¿CÓMO FUNCIONA?</span>
-                  <p>Todos tus patrocinados directos van en tu primer nivel sin límite de ancho. Cobras porcentajes por niveles de profundidad (ej. Nivel 1 al 7). Con <strong>Compresión Dinámica</strong>, si alguien no compra en el mes, los activos de abajo suben automáticamente para que no pierdas comisiones.</p>
+                  <p>Todos tus patrocinados directos van en tu primer nivel sin límite de ancho. Cobras porcentajes por niveles de profundidad. Con <strong>Compresión Dinámica</strong>, si alguien no compra en el mes, los activos de abajo suben automáticamente para que no pierdas comisiones.</p>
                 </div>
                 <div class="brief-box">
                   <span class="brief-label">EJEMPLOS REALES EN LATAM</span>
-                  <p><strong>Natura, Yanbal, FuXion, Omnilife (base).</strong> Ideal para empresas con productos de consumo masivo y recompra mensual recurrente (nutrición, cosmética, hogar).</p>
+                  <p><strong>Natura, Yanbal, FuXion, Omnilife (base).</strong> Ideal para empresas con productos de consumo masivo y recompra mensual recurrente.</p>
                 </div>
                 <div class="brief-box">
                   <span class="brief-label">FORTALEZA VS. RIESGO</span>
-                  <p><strong>Fortaleza:</strong> Fácil de entender y 100% legal ante la WFDSA.<br><strong>Riesgo:</strong> Si sumas más del 45% del valor comisionable en niveles profundos, la empresa pierde margen.</p>
+                  <p><strong>Fortaleza:</strong> Fácil de entender y 100% legal ante la WFDSA. <strong>Riesgo:</strong> Si sumas más del 45% del valor comisionable en niveles profundos, la empresa pierde margen.</p>
                 </div>
               </div>
               <div class="accordion-footer-bar">
@@ -123,7 +113,6 @@
             </div>
           </div>
 
-          <!-- MATRIZ 2: BINARIO HÍBRIDO -->
           <div class="accordion-item" data-matrix="binary">
             <button type="button" class="accordion-header" aria-expanded="false">
               <div class="acc-title-group">
@@ -142,15 +131,15 @@
               <div class="matrix-brief-grid">
                 <div class="brief-box">
                   <span class="brief-label">¿CÓMO FUNCIONA?</span>
-                  <p>Cada distribuidor solo tiene dos espacios frontales (Izquierda y Derecha). Los nuevos inscritos caen debajo por <strong>derrame (spillover)</strong>. Se paga un porcentaje (10% a 20%) sobre el volumen de la <strong>pierna menor (pierna de pago)</strong>.</p>
+                  <p>Cada distribuidor solo tiene dos espacios frontales (Izquierda y Derecha). Los nuevos inscritos caen debajo por <strong>derrame (spillover)</strong>. Se paga un porcentaje sobre el volumen de la <strong>pierna menor (pierna de pago)</strong>.</p>
                 </div>
                 <div class="brief-box">
                   <span class="brief-label">EJEMPLOS REALES EN LATAM</span>
-                  <p><strong>Teoma, Vida Divina, Jeunesse, Immunotec (híbrido).</strong> Muy usado en lanzamientos rápidos en Bolivia y Perú por el trabajo en equipo que genera el derrame.</p>
+                  <p><strong>Teoma, Vida Divina, Jeunesse, Immunotec.</strong> Muy usado en lanzamientos rápidos en Bolivia y Perú por el trabajo en equipo que genera el derrame.</p>
                 </div>
                 <div class="brief-box">
                   <span class="brief-label">FORTALEZA VS. RIESGO</span>
-                  <p><strong>Fortaleza:</strong> Crecimiento explosivo y sinergia.<br><strong>Riesgo:</strong> Peligro extremo de <em>over-payout</em> si no pones topes semanales (Cycle Caps) y regla de equilibrio.</p>
+                  <p><strong>Fortaleza:</strong> Crecimiento explosivo y sinergia. <strong>Riesgo:</strong> Peligro de over-payout si no pones topes semanales y regla de equilibrio.</p>
                 </div>
               </div>
               <div class="accordion-footer-bar">
@@ -159,8 +148,6 @@
               </div>
             </div>
           </div>
-
-          <!-- MATRIZ 3: MATRIZ FORZADA -->
           <div class="accordion-item" data-matrix="forced">
             <button type="button" class="accordion-header" aria-expanded="false">
               <div class="acc-title-group">
@@ -179,3 +166,514 @@
               <div class="matrix-brief-grid">
                 <div class="brief-box">
                   <span class="brief-label">¿CÓMO FUNCIONA?</span>
+                  <p>Limita tanto el ancho como la profundidad (por ejemplo, máximo 3 frontales y 7 niveles = 3,279 posiciones). Cuando llenas tus 3 espacios, tus siguientes reclutados caen automáticamente debajo de tu equipo.</p>
+                </div>
+                <div class="brief-box">
+                  <span class="brief-label">EJEMPLOS REALES EN LATAM</span>
+                  <p><strong>Clubes de compras, membresías digitales, telecomunicaciones y servicios.</strong> Funciona mejor con cuotas mensuales accesibles y constantes.</p>
+                </div>
+                <div class="brief-box">
+                  <span class="brief-label">FORTALEZA VS. RIESGO</span>
+                  <p><strong>Fortaleza:</strong> Techo matemático exacto (nunca se sale de presupuesto). <strong>Riesgo:</strong> Fomenta la pasividad si no hay bonos directos fuertes.</p>
+                </div>
+              </div>
+              <div class="accordion-footer-bar">
+                <button type="button" class="btn-secondary btn-listen-matrix" data-matrix-voice="forced">🔊 ESCUCHAR EXPLICACIÓN COMPLETA</button>
+                <button type="button" class="btn-primary btn-select-matrix" data-select-matrix="forced">USAR MATRIZ FORZADA</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-matrix="breakaway">
+            <button type="button" class="accordion-header" aria-expanded="false">
+              <div class="acc-title-group">
+                <span class="acc-code">M-04</span>
+                <div>
+                  <strong>Escalonado por Ruptura (Stairstep Breakaway + Generacional)</strong>
+                  <small>Diferenciales por rango + Bonos Generacionales al independizarse</small>
+                </div>
+              </div>
+              <div class="acc-actions">
+                <span class="selected-pill">SELECCIONADA</span>
+                <span class="acc-chevron">▾</span>
+              </div>
+            </button>
+            <div class="accordion-body">
+              <div class="matrix-brief-grid">
+                <div class="brief-box">
+                  <span class="brief-label">¿CÓMO FUNCIONA?</span>
+                  <p>Subes escalones (ej. 5%, 10%, 15%, 21%) según el volumen grupal. Cobras la diferencia entre tu porcentaje y el de tus líderes. Cuando un líder llega al 21%, <strong>se independiza (rompe)</strong> y pasas a cobrar regalías generacionales (G1, G2, G3).</p>
+                </div>
+                <div class="brief-box">
+                  <span class="brief-label">EJEMPLOS REALES EN LATAM</span>
+                  <p><strong>Herbalife, Amway, Oriflame, Forever Living.</strong> El estándar de oro para empresas corporativas con décadas de estabilidad y venta directa intensiva.</p>
+                </div>
+                <div class="brief-box">
+                  <span class="brief-label">FORTALEZA VS. RIESGO</span>
+                  <p><strong>Fortaleza:</strong> Altísima retención de líderes y solidez financiera. <strong>Riesgo:</strong> Difícil de explicar en una servilleta al distribuidor principiante.</p>
+                </div>
+              </div>
+              <div class="accordion-footer-bar">
+                <button type="button" class="btn-secondary btn-listen-matrix" data-matrix-voice="breakaway">🔊 ESCUCHAR EXPLICACIÓN COMPLETA</button>
+                <button type="button" class="btn-primary btn-select-matrix" data-select-matrix="breakaway">USAR ESCALONADO BREAKAWAY</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-matrix="hybrid">
+            <button type="button" class="accordion-header" aria-expanded="false">
+              <div class="acc-title-group">
+                <span class="acc-code">M-05</span>
+                <div>
+                  <strong>Plan Híbrido Moderno (Binario de Inicio + Uninivel Generacional)</strong>
+                  <small>Velocidad de arranque + Estabilidad residual a largo plazo</small>
+                </div>
+              </div>
+              <div class="acc-actions">
+                <span class="selected-pill">SELECCIONADA</span>
+                <span class="acc-chevron">▾</span>
+              </div>
+            </button>
+            <div class="accordion-body">
+              <div class="matrix-brief-grid">
+                <div class="brief-box">
+                  <span class="brief-label">¿CÓMO FUNCIONA?</span>
+                  <p>Combina lo mejor de dos mundos: los paquetes de inicio pagan rápido en estructura <strong>Binaria</strong> para motivar al nuevo, mientras que las recompras mensuales pagan en <strong>Uninivel con Compresión Dinámica</strong> y Bonos de Igualación (Matching).</p>
+                </div>
+                <div class="brief-box">
+                  <span class="brief-label">EJEMPLOS REALES EN LATAM</span>
+                  <p><strong>HND (Hinode), Zrii, empresas modernas de bienestar.</strong> Hoy es el modelo favorito en Latinoamérica para competir contra planes agresivos.</p>
+                </div>
+                <div class="brief-box">
+                  <span class="brief-label">FORTALEZA VS. RIESGO</span>
+                  <p><strong>Fortaleza:</strong> Máxima competitividad comercial. <strong>Riesgo:</strong> Exige un <strong>Pool Cap</strong> estrictísimo para que la suma de ambos motores no supere el 48% del CV.</p>
+                </div>
+              </div>
+              <div class="accordion-footer-bar">
+                <button type="button" class="btn-secondary btn-listen-matrix" data-matrix-voice="hybrid">🔊 ESCUCHAR EXPLICACIÓN COMPLETA</button>
+                <button type="button" class="btn-primary btn-select-matrix" data-select-matrix="hybrid">USAR PLAN HÍBRIDO</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAVEGACIÓN DE PARÁMETROS DEL SIMULADOR -->
+      <nav class="step-tabs" aria-label="Secciones de configuración">
+        <button type="button" class="step-tab active" data-tab="tab-economics">02. PRODUCTO, MONEDA E IMPUESTOS</button>
+        <button type="button" class="step-tab" data-tab="tab-rules">03. REGLAS Y CANDADOS MLM</button>
+        <button type="button" class="step-tab" data-tab="tab-bonuses">04. ESTRUCTURA DE BONOS</button>
+        <button type="button" class="step-tab" data-tab="tab-projection">05. PROYECCIÓN DINÁMICA (36M)</button>
+      </nav>
+      <!-- PESTAÑA 03: REGLAS Y CANDADOS MLM -->
+      <section class="panel-card tab-content" id="tab-rules">
+        <div class="panel-header">
+          <div>
+            <span class="step-badge">PASO 03 // INGENIERÍA DE SOSTENIBILIDAD</span>
+            <h2>Compresión Dinámica, Candados Actuariales y Reglas de Red</h2>
+          </div>
+          <button type="button" class="help-trigger" data-help="candados_general">
+            <span>?</span> EXPLICAR CANDADOS
+          </button>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="dynamicCompression">
+              Compresión Dinámica (Dynamic Compression)
+              <button type="button" class="field-help-btn" data-help="dynamicCompression">🔊 ?</button>
+            </label>
+            <select id="dynamicCompression" class="palantir-input">
+              <option value="true" selected>ACTIVADA (Salta inactivos y sube niveles activos)</option>
+              <option value="false">DESACTIVADA (Niveles vacíos van a Breakage empresa)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rankRollup">
+              Compresión de Rango Generacional (Roll-Up)
+              <button type="button" class="field-help-btn" data-help="rankRollup">🔊 ?</button>
+            </label>
+            <select id="rankRollup" class="palantir-input">
+              <option value="true" selected>ACTIVADA (Busca siguiente líder calificado)</option>
+              <option value="false">DESACTIVADA (Generación fija por posición)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="legBalanceRule">
+              Regla de Equilibrio de Piernas (Leg Balance)
+              <button type="button" class="field-help-btn" data-help="legBalanceRule">🔊 ?</button>
+            </label>
+            <select id="legBalanceRule" class="palantir-input">
+              <option value="40" selected>Máximo 40% por pierna (3 líneas - Estándar Oro)</option>
+              <option value="50">Máximo 50% por pierna (Equilibrio 50/50)</option>
+              <option value="60">Máximo 60% por pierna (Regla 60/40 flexible)</option>
+              <option value="100">Sin límite de pierna (Alto riesgo de concentración)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="binaryCarryOver">
+              Política de Arrastre Binario (Carry-Over vs. Flush)
+              <button type="button" class="field-help-btn" data-help="binaryCarryOver">🔊 ?</button>
+            </label>
+            <select id="binaryCarryOver" class="palantir-input">
+              <option value="90days" selected>Carry-Over 90 días (Si mantiene reconsumo activo)</option>
+              <option value="infinite">Carry-Over Ilimitado mientras esté activo</option>
+              <option value="flush30">Flush Mensual (Corte a cero cada cierre de mes)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="globalPoolCap">
+              Techo Global de Comisiones (Pool Cap % sobre CV)
+              <button type="button" class="field-help-btn" data-help="globalPoolCap">🔊 ?</button>
+            </label>
+            <div class="range-wrapper">
+              <input type="range" id="globalPoolCap" min="30" max="65" value="48" step="1">
+              <span class="range-val" id="globalPoolCapVal">48%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="estimatedBreakage">
+              Breakage Estimado (Comisiones no cobradas %)
+              <button type="button" class="field-help-btn" data-help="estimatedBreakage">🔊 ?</button>
+            </label>
+            <div class="range-wrapper">
+              <input type="range" id="estimatedBreakage" min="0" max="30" value="12" step="1">
+              <span class="range-val" id="estimatedBreakageVal">12%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="wfdsaBuyback">
+              Garantía de Recompra Inventario (Norma WFDSA)
+              <button type="button" class="field-help-btn" data-help="wfdsaBuyback">🔊 ?</button>
+            </label>
+            <select id="wfdsaBuyback" class="palantir-input">
+              <option value="90" selected>90% Reembolso hasta 12 meses (Cumple WFDSA)</option>
+              <option value="70">70% Reembolso hasta 6 meses (Parcial)</option>
+              <option value="0">Sin garantía de devolución (Alerta Roja Legal)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="monthlyAutoship">
+              Reconsumo Mensual Mínimo para Calificar (en PV)
+              <button type="button" class="field-help-btn" data-help="monthlyAutoship">🔊 ?</button>
+            </label>
+            <input type="number" id="monthlyAutoship" class="palantir-input" value="100" step="10" min="0">
+          </div>
+        </div>
+      </section>
+      <!-- PESTAÑA 04: ESTRUCTURA DE BONOS -->
+      <section class="panel-card tab-content" id="tab-bonuses">
+        <div class="panel-header">
+          <div>
+            <span class="step-badge">PASO 04 // DISTRIBUCIÓN DE COMISIONES (% SOBRE CV)</span>
+            <h2>Configuración de Bonos y Niveles de Pago</h2>
+          </div>
+          <button type="button" class="help-trigger" data-help="bonos_general">
+            <span>?</span> EXPLICAR BONOS
+          </button>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="fastStartBonus">
+              Bono de Inicio Rápido (Fast Start % sobre 1ra compra)
+              <button type="button" class="field-help-btn" data-help="fastStartBonus">🔊 ?</button>
+            </label>
+            <input type="number" id="fastStartBonus" class="palantir-input" value="20" step="1" min="0" max="60">
+          </div>
+
+          <div class="form-group">
+            <label for="binaryCycleBonus">
+              Bono Binario / Pierna de Pago (% sobre pierna menor)
+              <button type="button" class="field-help-btn" data-help="binaryCycleBonus">🔊 ?</button>
+            </label>
+            <input type="number" id="binaryCycleBonus" class="palantir-input" value="10" step="1" min="0" max="30">
+          </div>
+
+          <div class="form-group">
+            <label for="matchingBonus">
+              Bono de Igualación (Matching Bonus % cheque directos)
+              <button type="button" class="field-help-btn" data-help="matchingBonus">🔊 ?</button>
+            </label>
+            <input type="number" id="matchingBonus" class="palantir-input" value="10" step="1" min="0" max="50">
+          </div>
+
+          <div class="form-group">
+            <label for="leadershipPoolBonus">
+              Fondo Global de Liderazgo / Auto / Viajes (% CV Global)
+              <button type="button" class="field-help-btn" data-help="leadershipPoolBonus">🔊 ?</button>
+            </label>
+            <input type="number" id="leadershipPoolBonus" class="palantir-input" value="3" step="0.5" min="0" max="15">
+          </div>
+        </div>
+
+        <div class="levels-editor">
+          <div class="levels-header">
+            <strong>Porcentajes Residuales por Nivel / Generación (% sobre CV)</strong>
+            <span class="mono-tag" id="levelsSumDisplay">SUMA NIVELES: 28.0%</span>
+          </div>
+          <div class="levels-grid" id="levelsGrid">
+            <div class="level-cell"><label>N1</label><input type="number" class="level-input" data-lvl="1" value="8" min="0" max="30" step="0.5"></div>
+            <div class="level-cell"><label>N2</label><input type="number" class="level-input" data-lvl="2" value="6" min="0" max="30" step="0.5"></div>
+            <div class="level-cell"><label>N3</label><input type="number" class="level-input" data-lvl="3" value="5" min="0" max="30" step="0.5"></div>
+            <div class="level-cell"><label>N4</label><input type="number" class="level-input" data-lvl="4" value="4" min="0" max="30" step="0.5"></div>
+            <div class="level-cell"><label>N5</label><input type="number" class="level-input" data-lvl="5" value="3" min="0" max="30" step="0.5"></div>
+            <div class="level-cell"><label>N6</label><input type="number" class="level-input" data-lvl="6" value="1" min="0" max="30" step="0.5"></div>
+            <div class="level-cell"><label>N7</label><input type="number" class="level-input" data-lvl="7" value="1" min="0" max="30" step="0.5"></div>
+          </div>
+        </div>
+      </section>
+      <!-- PESTAÑA 05: PROYECCIÓN DINÁMICA (36 MESES) -->
+      <section class="panel-card tab-content" id="tab-projection">
+        <div class="panel-header">
+          <div>
+            <span class="step-badge">PASO 05 // MODELADO DE FLUJO DE CAJA Y RETENCIÓN</span>
+            <h2>Variables de Crecimiento Dinámico (Mes 1 a Mes 36)</h2>
+          </div>
+          <button type="button" class="help-trigger" data-help="proyeccion_general">
+            <span>?</span> EXPLICAR PROYECCIÓN
+          </button>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="initialDistributors">
+              Distribuidores Fundadores (Mes 1)
+              <button type="button" class="field-help-btn" data-help="initialDistributors">🔊 ?</button>
+            </label>
+            <input type="number" id="initialDistributors" class="palantir-input" value="50" step="5" min="1">
+          </div>
+
+          <div class="form-group">
+            <label for="monthlyGrowthRate">
+              Tasa de Crecimiento Mensual de Red (%)
+              <button type="button" class="field-help-btn" data-help="monthlyGrowthRate">🔊 ?</button>
+            </label>
+            <input type="number" id="monthlyGrowthRate" class="palantir-input" value="14" step="1" min="1" max="100">
+          </div>
+
+          <div class="form-group">
+            <label for="monthlyChurnRate">
+              Tasa de Deserción Mensual (Churn Rate %)
+              <button type="button" class="field-help-btn" data-help="monthlyChurnRate">🔊 ?</button>
+            </label>
+            <input type="number" id="monthlyChurnRate" class="palantir-input" value="8" step="0.5" min="0" max="50">
+          </div>
+
+          <div class="form-group">
+            <label for="fixedOpex">
+              Gastos Fijos Operativos Mensuales <span class="unit-label" data-currency>Bs</span>
+              <button type="button" class="field-help-btn" data-help="fixedOpex">🔊 ?</button>
+            </label>
+            <input type="number" id="fixedOpex" class="palantir-input" value="25000" step="1000" min="0">
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-header">
+            <span>PROYECCIÓN FINANCIERA A 36 MESES (INGRESOS VS. COMISIONES VS. UTILIDAD NETA)</span>
+            <div class="chart-legend">
+              <span><i class="dot-white"></i> Ingresos</span>
+              <span><i class="dot-gray"></i> Comisiones</span>
+              <span><i class="dot-green"></i> Utilidad Neta</span>
+            </div>
+          </div>
+          <div id="projectionChartWrapper" class="svg-chart-box"></div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="palantir-table" id="projectionTable">
+            <thead>
+              <tr>
+                <th>HORIZONTE</th>
+                <th>RED ACTIVA</th>
+                <th>FACTURACIÓN</th>
+                <th>IMPUESTOS</th>
+                <th>PAYOUT REAL</th>
+                <th>UTILIDAD EMPRESA</th>
+              </tr>
+            </thead>
+            <tbody id="projectionTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+    <!-- COLUMNA DERECHA: TELEMETRÍA, AUDITORÍA LEGAL Y CALCULADORA -->
+    <aside class="telemetry-column">
+
+      <!-- TARJETA 1: TELEMETRÍA ACTUARIAL EN VIVO -->
+      <section class="panel-card telemetry-card">
+        <div class="panel-header">
+          <div>
+            <span class="step-badge">TELEMETRÍA ACTUARIAL EN VIVO</span>
+            <h2>Diagnóstico Financiero Unitario</h2>
+          </div>
+          <span class="live-indicator">LIVE</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span class="kpi-label">VALOR COMISIONABLE (CV)</span>
+            <strong class="kpi-value" id="kpiCv">200.00 Bs</strong>
+            <small id="kpiMarginRetail">Margen Directo: 28.6%</small>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">PAYOUT TEÓRICO MÁXIMO</span>
+            <strong class="kpi-value" id="kpiTheoreticalPayout">51.0%</strong>
+            <small id="kpiCapStatus">Pool Cap: 48.0%</small>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">PAYOUT REAL (CON BREAKAGE)</span>
+            <strong class="kpi-value" id="kpiRealPayout">42.2%</strong>
+            <small id="kpiBreakageSaved">Ahorro Breakage: 5.8%</small>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">UTILIDAD NETA POR UNIDAD</span>
+            <strong class="kpi-value" id="kpiNetProfit">66.50 Bs</strong>
+            <small id="kpiNetMarginPercent">Margen Neto: 26.6%</small>
+          </div>
+        </div>
+
+        <div class="tax-breakdown">
+          <div class="breakdown-row">
+            <span>Impuestos Corporativos (IVA/IT):</span>
+            <strong id="kpiCorpTax">40.00 Bs</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Retención a Distribuidor sin NIT:</span>
+            <strong id="kpiWithholding">13.09 Bs</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Comisión Líquida Recibida por Líder:</span>
+            <strong id="kpiNetCommission">71.35 Bs</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- TARJETA 2: ESCÁNER ANTI-PIRÁMIDE (WFDSA / FTC) -->
+      <section class="panel-card compliance-card">
+        <div class="panel-header">
+          <div>
+            <span class="step-badge">CUMPLIMIENTO NORMATIVO GLOBAL</span>
+            <h2>Escáner Anti-Pirámide (WFDSA / FTC)</h2>
+          </div>
+          <button type="button" class="btn-secondary btn-sm" id="btnReadAuditVoice">🔊 LEER DICTAMEN</button>
+        </div>
+
+        <div class="compliance-score-bar">
+          <div class="score-info">
+            <span>ÍNDICE DE SEGURIDAD LEGAL</span>
+            <strong id="complianceScoreText">92 / 100 — CUMPLIMIENTO ÓPTIMO</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="complianceScoreFill" style="width: 92%;"></div>
+          </div>
+        </div>
+
+        <ul class="audit-checklist" id="auditChecklist"></ul>
+      </section>
+      <!-- TARJETA 3: CALCULADORA RÁPIDA DEL DISTRIBUIDOR -->
+      <section class="panel-card simulator-card">
+        <div class="panel-header">
+          <div>
+            <span class="step-badge">HERRAMIENTA AUXILIAR // CAMPO</span>
+            <h2>Calculadora de Cheque del Distribuidor</h2>
+          </div>
+          <button type="button" class="field-help-btn" data-help="calc_distribuidor" title="Explicar">🔊 ?</button>
+        </div>
+
+        <p class="panel-subtitle">
+          Simula cuánto ganaría un líder en tu plan si construye una red duplicable (ej. traer 3 directos que traen a 3).
+        </p>
+
+        <div class="form-grid-2 compact-grid">
+          <div class="form-group">
+            <label for="simDirects">Directos Personales</label>
+            <input type="number" id="simDirects" class="palantir-input" value="3" min="1" max="20">
+          </div>
+          <div class="form-group">
+            <label for="simDuplication">Duplicación por Nivel</label>
+            <input type="number" id="simDuplication" class="palantir-input" value="3" min="1" max="10">
+          </div>
+        </div>
+
+        <div class="distributor-result-box">
+          <div class="dist-row">
+            <span>Tamaño Total de Red Simulada:</span>
+            <strong id="simTeamSize">1,092 activos</strong>
+          </div>
+          <div class="dist-row">
+            <span>Volumen Grupal Mensual (GV):</span>
+            <strong id="simGroupVolume">218,400 CV</strong>
+          </div>
+          <div class="dist-row highlight">
+            <span>Cheque Mensual Bruto Líder:</span>
+            <strong id="simGrossCheck">12,450.00 Bs</strong>
+          </div>
+          <div class="dist-row">
+            <span>Cheque Líquido (post-retención):</span>
+            <strong id="simNetCheck">10,520.25 Bs</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary full-width" id="btnExportReport">
+          EXPORTAR DICTAMEN ACTUARIAL (REPORTE)
+        </button>
+      </section>
+
+    </aside>
+  </main>
+
+  <!-- MODAL DE AYUDA EXPLICATIVA CON VOZ -->
+  <div class="palantir-modal" id="helpModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="step-badge" id="modalCategory">GLOSARIO ACTUARIAL</span>
+          <h3 id="modalTitle">Título del Concepto</h3>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-explanation" id="modalExplanation"></p>
+        <div class="modal-example-box">
+          <span class="brief-label">EJEMPLO PRÁCTICO EN BOLIVIA / LATAM</span>
+          <p id="modalExample"></p>
+        </div>
+        <div class="modal-formula-box" id="modalFormulaBox">
+          <span class="brief-label">FÓRMULA Y REGLA DE CONTROL</span>
+          <code id="modalFormula"></code>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="btnModalSpeak">🔊 ESCUCHAR EXPLICACIÓN</button>
+        <button type="button" class="btn-primary" id="btnModalOk">ENTENDIDO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA OBLIGATORIO TECHREP SRL -->
+  <footer class="palantir-footer">
+    <div class="footer-left">
+      <span>FÁBRICA DE PLANES DE COMPENSACIÓN // ACTUARIAL &amp; WFDSA COMPLIANCE</span>
+    </div>
+    <div class="footer-right">
+      <p>Copyright 2027. By TechRep SRL. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="voice.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
