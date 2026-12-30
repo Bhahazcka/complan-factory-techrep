@@ -246,4 +246,53 @@ const HELP_DICTIONARY = {
     formula: "Red_Nivel_n = Directos × (Duplicación ^ (n - 1))"
   }
 };
+  fabrica_general: {
+    category: "SÍNTESIS Y DISEÑO MAESTRO",
+    title: "Fábrica del Plan de Compensación",
+    explanation: "Este módulo cruza tus parámetros financieros con el perfil comercial de tu empresa para diseñar una escalera de 8 rangos equilibrados, redactar las formas de ganar, generar el árbol visual de red y justificar cada decisión bajo normas internacionales.",
+    example: "Entrega dos documentos listos para imprimir: uno comercial atractivo para tus distribuidores y otro técnico-actuarial para los socios y auditores de la empresa.",
+    formula: "Plan_Maestro = Ingeniería_Financiera + Perfil_Comercial + Cumplimiento_WFDSA"
+  },
+  clientCompanyName: {
+    category: "IDENTIDAD CORPORATIVA",
+    title: "Nombre Comercial de la Empresa",
+    explanation: "Es la marca oficial con la que se emitirá el manual comercial para los distribuidores y el dictamen técnico-legal.",
+    example: "Por ejemplo: Vitalis Bolivia S.R.L., Andes Naturals o TechLife Latam.",
+    formula: "Encabezado Oficial del Plan de Compensación"
+  },
+  clientIndustry: {
+    category: "RUBRO Y RECOMPRA",
+    title: "Categoría de Producto Principal",
+    explanation: "El rubro determina la frecuencia natural de recompra y la velocidad con la que un distribuidor puede colocar producto entre clientes finales.",
+    example: "Nutrición y cosmética tienen alta recompra mensual (30 días); tecnología o servicios requieren mayor enfoque en bonos de inicio y liderazgo.",
+    formula: "Frecuencia_Recompra = f(Categoría_Producto)"
+  },
+  clientGoal: {
+    category: "ESTRATEGIA DE MERCADO",
+    title: "Objetivo Estratégico Prioritario",
+    explanation: "Define hacia dónde inclinar la balanza de comisiones: velocidad de reclutamiento ético, margen minorista masivo o retención de líderes a largo plazo.",
+    example: "Si buscas expansión rápida en Bolivia y Perú, el sistema prioriza bonos de arranque rápido e igualación; si buscas longevidad corporativa, fortalece los niveles profundos.",
+    formula: "Asignación_Pool = Ponderación(Arranque vs. Residual vs. Liderazgo)"
+  },
+  clientTargetProfile: {
+    category: "PERFIL DE FUERZA DE VENTAS",
+    title: "Tipo de Distribuidor Predominante",
+    explanation: "Un plan diseñado para vendedores de catálogo necesita un margen directo alto y rangos fáciles al inicio; uno para líderes networkers exige bonos generacionales y matching profundos.",
+    example: "El perfil Mixto equilibra ganancias inmediatas desde la primera venta con bonos de carrera para quienes construyen equipos.",
+    formula: "Curva_Dificultad_Rangos = f(Experiencia_Red)"
+  },
+  rankNamingStyle: {
+    category: "CARRERA DE LIDERAZGO",
+    title: "Nomenclatura de Escalera de Rangos",
+    explanation: "Define los nombres de los 8 niveles de reconocimiento que alcanzarán tus líderes a medida que crezca su volumen grupal.",
+    example: "Piedras Preciosas (Bronce a Embajador Corona) es el estándar emocional más aspiracional en Latinoamérica; Corporativo Ejecutivo es ideal para servicios o B2B.",
+    formula: "8 Rangos Progresivos (R1 a R8)"
+  },
+  lifestyleBonusFocus: {
+    category: "INCENTIVOS DE RETENCIÓN",
+    title: "Bonos de Estilo de Vida para Rangos Altos",
+    explanation: "Son premios adicionales financiados desde el Fondo Global de Liderazgo para reconocer a los rangos superiores y evitar que migren a otras compañías.",
+    example: "Combinar Bono Auto desde el rango Rubí/Esmeralda con viajes internacionales anuales eleva la retención de líderes por encima del 85%.",
+    formula: "Incentivo_Liderazgo <= Fondo_Global_Liderazgo (% CV)"
+  }
 
