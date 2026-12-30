@@ -244,8 +244,7 @@ const HELP_DICTIONARY = {
     explanation: "Herramienta comercial para mostrarle a tus prospectos y líderes cuánto dinero real (bruto y después de impuestos) pueden ganar construyendo una red duplicable en tu plan.",
     example: "Si un líder trae 3 directos que a su vez traen a 3 hasta el nivel 5, construye una organización de más de 360 personas activas.",
     formula: "Red_Nivel_n = Directos × (Duplicación ^ (n - 1))"
-  }
-};
+  },
   fabrica_general: {
     category: "SÍNTESIS Y DISEÑO MAESTRO",
     title: "Fábrica del Plan de Compensación",
