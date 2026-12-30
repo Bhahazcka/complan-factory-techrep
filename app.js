@@ -465,7 +465,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  updateCurrencyLabels();
-  recalculateAll();
-});
+  
 
