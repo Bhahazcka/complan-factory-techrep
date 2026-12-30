@@ -183,11 +183,101 @@ const MasterPlanBuilder = (() => {
       </svg>
     `;
   }
-    return `Plan de compensación maestro generado para ${company}. Se ha diseñado una escalera de ocho rangos desde ${names[0]} hasta ${names[7]}, bajo estructura ${state.matrix}. El desembolso real proyectado de caja es del ${unit.realPayoutPct.toFixed(1)} por ciento sobre valor comisionable, protegiendo un margen neto unitario del ${unit.unitNetMarginPct.toFixed(1)} por ciento y alcanzando un índice de cumplimiento legal WFDSA de ${compliance.score} sobre cien puntos. Puedes alternar entre la versión comercial para tu red y la versión actuarial para directivos, o imprimirlo en PDF.`;
-  }
+      function generateMasterHTML(state, unit, compliance, version = "commercial") {
+    const company = (state.clientCompanyName || "EMPRESA MULTINIVEL").toUpperCase();
+    const ranks = buildCareerRanks(state, unit);
+    const justifications = buildJustifications(state, unit, compliance);
+    const treeSvg = renderNetworkTreeSVG(state);
+    const retailMargin = Math.max(0, state.retailPrice - state.distributorPrice).toFixed(2);
 
-  return {
-    generateMasterHTML,
-    buildVoiceSummary
-  };
-})();
+    const ranksRows = ranks.map(r => `
+      <tr>
+        <td>${r.level}. ${r.name.toUpperCase()}</td>
+        <td>${r.personalPv} PV</td>
+        <td>${r.groupGv.toLocaleString("es-BO")} GV</td>
+        <td>${r.directs} Activos</td>
+        <td>${r.maxLegGv.toLocaleString("es-BO")} GV (${state.legBalanceRule}%)</td>
+        <td>Hasta Nivel ${r.levelsUnlocked}</td>
+        <td>${r.matchingPct}%</td>
+        <td>${r.lifestyle}</td>
+      </tr>
+    `).join("");
+
+    if (version === "commercial") {
+      return `
+        <div class="doc-cover-banner">
+          <div>
+            <span class="step-badge">MANUAL OFICIAL DE PROSPERIDAD Y CARRERA // RED DE DISTRIBUIDORES</span>
+            <h4>PLAN DE COMPENSACIÓN — ${company}</h4>
+          </div>
+          <div class="doc-seal-box">
+            <div>ESTRUCTURA: ${state.matrix.toUpperCase()}</div>
+            <div>MONEDA BASE: ${state.currency} | PV ACTIVO: ${state.monthlyAutoship} PV</div>
+            <div>AUDITADO POR: TECHREP SRL</div>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h5>01. LAS 6 FORMAS DE GENERAR INGRESOS EN ${company}</h5>
+          <div class="ways-grid">
+            <div class="way-card">
+              <strong>1. GANANCIA POR VENTA DIRECTA (${unit.retailMarginPct.toFixed(0)}%)</strong>
+              <p>Compra productos a precio mayorista (${state.distributorPrice} ${state.currency}) y véndelos al público (${state.retailPrice} ${state.currency}), ganando ${retailMargin} ${state.currency} líquidos por cada unidad colocada.</p>
+            </div>
+            <div class="way-card">
+              <strong>2. BONO DE INICIO RÁPIDO (${state.fastStartBonus}% SOBRE CV)</strong>
+              <p>Cobra de inmediato el ${state.fastStartBonus}% del Valor Comisionable (${unit.cv.toFixed(0)} CV) sobre la primera compra de cada nuevo socio que patrocines personalmente.</p>
+            </div>
+            <div class="way-card">
+              <strong>3. REGALÍAS RESIDUALES DE EQUIPO (${unit.levelsSumPct.toFixed(1)}% EN ${state.levels.length} NIVELES)</strong>
+              <p>Construye consumo recurrente mensual y cobra porcentajes desde el Nivel 1 (${state.levels[0]}%) hasta el Nivel ${state.levels.length} (${state.levels[state.levels.length - 1]}%) ${state.dynamicCompression ? "con Compresión Dinámica automática." : "."}</p>
+            </div>
+            <div class="way-card">
+              <strong>4. BONO DE EQUIPO BINARIO (${state.binaryCycleBonus}% PIERNA DE PAGO)</strong>
+              <p>${(state.matrix === "binary" || state.matrix === "hybrid") ? `Cobra el ${state.binaryCycleBonus}% semanal/mensual sobre el volumen de tu equipo menor con política de arrastre (${state.binaryCarryOver}).` : "Bonificación por equilibrio y expansión de líneas de liderazgo activas."}</p>
+            </div>
+            <div class="way-card">
+              <strong>5. BONO DE IGUALACIÓN / MATCHING (${state.matchingBonus}%)</strong>
+              <p>Ayuda a tus patrocinados directos a ganar cheques y recibe hasta un ${state.matchingBonus}% equivalente sobre sus ganancias residuales sin afectar su cheque.</p>
+            </div>
+            <div class="way-card">
+              <strong>6. FONDO GLOBAL DE LIDERAZGO Y ESTILO DE VIDA (${state.leadershipPoolBonus}%)</strong>
+              <p>Participa del ${state.leadershipPoolBonus}% de las ventas globales de la compañía mediante bonos de auto, viajes internacionales y premios de rango.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h5>02. ARQUITECTURA DE RED Y COMPRESIÓN DINÁMICA (ESQUEMA VISUAL)</h5>
+          <div class="tree-svg-container">${treeSvg}</div>
+        </div>
+
+        <div class="doc-section">
+          <h5>03. ESCALERA DE CARRERA Y CALIFICACIÓN DE RANGOS</h5>
+          <div class="table-responsive">
+            <table class="palantir-table">
+              <thead>
+                <tr>
+                  <th>RANGO</th>
+                  <th>PV PERSONAL</th>
+                  <th>VOLUMEN GRUPAL</th>
+                  <th>DIRECTOS</th>
+                  <th>MÁX. POR PIERNA</th>
+                  <th>PROFUNDIDAD</th>
+                  <th>MATCHING</th>
+                  <th>INCENTIVO LIDERAZGO</th>
+                </tr>
+              </thead>
+              <tbody>${ranksRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h5>04. COMPROMISO ÉTICO Y GARANTÍA AL DISTRIBUIDOR (ESTÁNDAR WFDSA)</h5>
+          <p style="font-size:0.82rem; color:#A3A3A3;">
+            ${company} opera bajo el Código de Ética de la Venta Directa: no existen ganancias por el solo reclutamiento de personas; toda comisión proviene de la venta y consumo real de productos. Todo distribuidor cuenta con una garantía de recompra del ${state.wfdsaBuyback}% sobre inventario no vendido en buen estado dentro de los primeros 12 meses. Los ingresos mostrados dependen del esfuerzo, liderazgo y ventas reales de cada socio.
+          </p>
+        </div>
+      `;
+    }
