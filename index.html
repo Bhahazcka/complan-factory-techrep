@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="description" content="Fábrica de Planes de Compensación - Simulador Actuarial y Auditor Legal MLM bajo normas WFDSA y FTC por TechRep SRL">
+  <meta name="description" content="Fábrica de Planes de Compensación - Simulador Actuarial y Generador Legal MLM bajo normas WFDSA y FTC por TechRep SRL">
   <title>Fábrica de Planes de Compensación | TechRep SRL</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -55,7 +55,7 @@
   <section class="voice-teleprompter" id="voiceTeleprompter" aria-live="polite">
     <div class="teleprompter-tag">GUÍA DE VOZ // ASISTENTE ACTUARIAL</div>
     <p class="teleprompter-text" id="teleprompterText">
-      Bienvenido a la Fábrica de Planes de Compensación. Comienza desplegando una de las cinco matrices estructurales para escuchar cómo funciona en Latinoamérica y elegir la arquitectura ideal para tu empresa.
+      Bienvenido a la Fábrica de Planes de Compensación. Despliega cada matriz para escuchar cómo funciona en Latinoamérica, configura tus parámetros y ve al Paso 06 para generar tu Plan de Compensación completo y justificado.
     </p>
   </section>
 
@@ -258,107 +258,13 @@
         </div>
       </section>
 
-      <!-- NAVEGACIÓN DE PARÁMETROS DEL SIMULADOR -->
       <nav class="step-tabs" aria-label="Secciones de configuración">
-        <button type="button" class="step-tab active" data-tab="tab-economics">02. PRODUCTO, MONEDA E IMPUESTOS</button>
-        <button type="button" class="step-tab" data-tab="tab-rules">03. REGLAS Y CANDADOS MLM</button>
-        <button type="button" class="step-tab" data-tab="tab-bonuses">04. ESTRUCTURA DE BONOS</button>
-        <button type="button" class="step-tab" data-tab="tab-projection">05. PROYECCIÓN DINÁMICA (36M)</button>
+        <button type="button" class="step-tab active" data-tab="tab-economics">02. PRODUCTO E IMPUESTOS</button>
+        <button type="button" class="step-tab" data-tab="tab-rules">03. CANDADOS MLM</button>
+        <button type="button" class="step-tab" data-tab="tab-bonuses">04. BONOS</button>
+        <button type="button" class="step-tab" data-tab="tab-projection">05. PROYECCIÓN 36M</button>
+        <button type="button" class="step-tab tab-highlight" data-tab="tab-factory">06. CREAR PLAN FINAL</button>
       </nav>
-      <!-- PESTAÑA 03: REGLAS Y CANDADOS MLM -->
-      <section class="panel-card tab-content" id="tab-rules">
-        <div class="panel-header">
-          <div>
-            <span class="step-badge">PASO 03 // INGENIERÍA DE SOSTENIBILIDAD</span>
-            <h2>Compresión Dinámica, Candados Actuariales y Reglas de Red</h2>
-          </div>
-          <button type="button" class="help-trigger" data-help="candados_general">
-            <span>?</span> EXPLICAR CANDADOS
-          </button>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label for="dynamicCompression">
-              Compresión Dinámica (Dynamic Compression)
-              <button type="button" class="field-help-btn" data-help="dynamicCompression">🔊 ?</button>
-            </label>
-            <select id="dynamicCompression" class="palantir-input">
-              <option value="true" selected>ACTIVADA (Salta inactivos y sube niveles activos)</option>
-              <option value="false">DESACTIVADA (Niveles vacíos van a Breakage empresa)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="rankRollup">
-              Compresión de Rango Generacional (Roll-Up)
-              <button type="button" class="field-help-btn" data-help="rankRollup">🔊 ?</button>
-            </label>
-            <select id="rankRollup" class="palantir-input">
-              <option value="true" selected>ACTIVADA (Busca siguiente líder calificado)</option>
-              <option value="false">DESACTIVADA (Generación fija por posición)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="legBalanceRule">
-              Regla de Equilibrio de Piernas (Leg Balance)
-              <button type="button" class="field-help-btn" data-help="legBalanceRule">🔊 ?</button>
-            </label>
-            <select id="legBalanceRule" class="palantir-input">
-              <option value="40" selected>Máximo 40% por pierna (3 líneas - Estándar Oro)</option>
-              <option value="50">Máximo 50% por pierna (Equilibrio 50/50)</option>
-              <option value="60">Máximo 60% por pierna (Regla 60/40 flexible)</option>
-              <option value="100">Sin límite de pierna (Alto riesgo de concentración)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="binaryCarryOver">
-              Política de Arrastre Binario (Carry-Over vs. Flush)
-              <button type="button" class="field-help-btn" data-help="binaryCarryOver">🔊 ?</button>
-            </label>
-            <select id="binaryCarryOver" class="palantir-input">
-              <option value="90days" selected>Carry-Over 90 días (Si mantiene reconsumo activo)</option>
-              <option value="infinite">Carry-Over Ilimitado mientras esté activo</option>
-              <option value="flush30">Flush Mensual (Corte a cero cada cierre de mes)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="globalPoolCap">
-              Techo Global de Comisiones (Pool Cap % sobre CV)
-              <button type="button" class="field-help-btn" data-help="globalPoolCap">🔊 ?</button>
-            </label>
-            <div class="range-wrapper">
-              <input type="range" id="globalPoolCap" min="30" max="65" value="48" step="1">
-              <span class="range-val" id="globalPoolCapVal">48%</span>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="estimatedBreakage">
-              Breakage Estimado (Comisiones no cobradas %)
-              <button type="button" class="field-help-btn" data-help="estimatedBreakage">🔊 ?</button>
-            </label>
-            <div class="range-wrapper">
-              <input type="range" id="estimatedBreakage" min="0" max="30" value="12" step="1">
-              <span class="range-val" id="estimatedBreakageVal">12%</span>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="wfdsaBuyback">
-              Garantía de Recompra Inventario (Norma WFDSA)
-              <button type="button" class="field-help-btn" data-help="wfdsaBuyback">🔊 ?</button>
-            </label>
-            <select id="wfdsaBuyback" class="palantir-input">
-              <option value="90" selected>90% Reembolso hasta 12 meses (Cumple WFDSA)</option>
-              <option value="70">70% Reembolso hasta 6 meses (Parcial)</option>
-              <option value="0">Sin garantía de devolución (Alerta Roja Legal)</option>
-            </select>
-          </div>
-
           <div class="form-group">
             <label for="monthlyAutoship">
               Reconsumo Mensual Mínimo para Calificar (en PV)
@@ -368,7 +274,7 @@
           </div>
         </div>
       </section>
-      <!-- PESTAÑA 04: ESTRUCTURA DE BONOS -->
+
       <section class="panel-card tab-content" id="tab-bonuses">
         <div class="panel-header">
           <div>
@@ -430,7 +336,6 @@
           </div>
         </div>
       </section>
-      <!-- PESTAÑA 05: PROYECCIÓN DINÁMICA (36 MESES) -->
       <section class="panel-card tab-content" id="tab-projection">
         <div class="panel-header">
           <div>
@@ -504,12 +409,101 @@
           </table>
         </div>
       </section>
+      <section class="panel-card tab-content" id="tab-factory">
+        <div class="panel-header">
+          <div>
+            <span class="step-badge">PASO 06 // ENTREVISTA CONSULTIVA Y SÍNTESIS ACTUARIAL</span>
+            <h2>Fábrica del Plan de Compensación del Cliente</h2>
+          </div>
+          <button type="button" class="help-trigger" data-help="fabrica_general">
+            <span>?</span> EXPLICAR FÁBRICA
+          </button>
+        </div>
+
+        <p class="panel-subtitle">
+          Responde estas preguntas estratégicas sobre tu empresa. El motor actuarial analizará tus respuestas junto con tus parámetros financieros para redactar, justificar y estructurar tu Plan de Compensación completo.
+        </p>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="clientCompanyName">
+              Nombre Comercial de la Empresa
+              <button type="button" class="field-help-btn" data-help="clientCompanyName">🔊 ?</button>
+            </label>
+            <input type="text" id="clientCompanyName" class="palantir-input" value="VITALIS LATAM S.R.L." placeholder="Ej. Vitalis Bolivia">
+          </div>
+
+          <div class="form-group">
+            <label for="clientIndustry">
+              Rubro / Categoría de Producto Principal
+              <button type="button" class="field-help-btn" data-help="clientIndustry">🔊 ?</button>
+            </label>
+            <select id="clientIndustry" class="palantir-input">
+              <option value="nutricion" selected>Salud, Nutrición y Suplementos (Recompra Alta)</option>
+              <option value="cosmetica">Cosmética, Cuidado Personal y Fragancias</option>
+              <option value="hogar">Productos de Hogar, Bienestar y Tecnología</option>
+              <option value="servicios">Servicios Digitales, Educación o Membresías</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="clientGoal">
+              Objetivo Estratégico Prioritario
+              <button type="button" class="field-help-btn" data-help="clientGoal">🔊 ?</button>
+            </label>
+            <select id="clientGoal" class="palantir-input">
+              <option value="balanced" selected>Equilibrio: Crecimiento rápido + Retención a largo plazo</option>
+              <option value="fast_expansion">Expansión Explosiva: Captar líderes rápido en nuevos mercados</option>
+              <option value="retail_heavy">Fuerza de Venta Directa: Enfoque masivo en venta al cliente final</option>
+              <option value="corporate_stability">Blindaje Corporativo: Máxima estabilidad y margen a 10+ años</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="clientTargetProfile">
+              Perfil Principal de tu Fuerza de Ventas
+              <button type="button" class="field-help-btn" data-help="clientTargetProfile">🔊 ?</button>
+            </label>
+            <select id="clientTargetProfile" class="palantir-input">
+              <option value="mixed" selected>Mixto: Vendedores de catálogo + Constructores de red</option>
+              <option value="networkers">Líderes Networkers profesionales con experiencia</option>
+              <option value="beginners">Emprendedores nuevos sin experiencia previa en MLM</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rankNamingStyle">
+              Nomenclatura de Escalera de Rangos
+              <button type="button" class="field-help-btn" data-help="rankNamingStyle">🔊 ?</button>
+            </label>
+            <select id="rankNamingStyle" class="palantir-input">
+              <option value="gems" selected>Piedras Preciosas (Bronce, Plata, Oro, Rubí, Esmeralda, Diamante...)</option>
+              <option value="executive">Corporativo Ejecutivo (Asociado, Supervisor, Gerente, Director, VP...)</option>
+              <option value="stars">Estrellas y Embajadores (1 Estrella hasta Embajador Global)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="lifestyleBonusFocus">
+              Incentivos de Estilo de Vida para Rangos Altos
+              <button type="button" class="field-help-btn" data-help="lifestyleBonusFocus">🔊 ?</button>
+            </label>
+            <select id="lifestyleBonusFocus" class="palantir-input">
+              <option value="auto_viajes" selected>Bono Auto + Viajes Internacionales + Fondo Global</option>
+              <option value="cash_only">100% Bonos en Efectivo (Sin ataduras de vehículos)</option>
+              <option value="travel_experiences">Viajes Corporativos de Liderazgo + Bonos de Rango</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary full-width btn-generate-master" id="btnGenerateMasterPlan">
+          ⚡ CONSTRUIR Y JUSTIFICAR PLAN DE COMPENSACIÓN COMPLETO
+        </button>
+      </section>
 
     </div>
-    <!-- COLUMNA DERECHA: TELEMETRÍA, AUDITORÍA LEGAL Y CALCULADORA -->
     <aside class="telemetry-column">
 
-      <!-- TARJETA 1: TELEMETRÍA ACTUARIAL EN VIVO -->
       <section class="panel-card telemetry-card">
         <div class="panel-header">
           <div>
@@ -522,7 +516,7 @@
         <div class="kpi-grid">
           <div class="kpi-box">
             <span class="kpi-label">VALOR COMISIONABLE (CV)</span>
-            <strong class="kpi-value" id="kpiCv">200.00 Bs</strong>
+            <strong class="kpi-value" id="kpiCv">200.00 CV</strong>
             <small id="kpiMarginRetail">Margen Directo: 28.6%</small>
           </div>
           <div class="kpi-box">
@@ -558,7 +552,6 @@
         </div>
       </section>
 
-      <!-- TARJETA 2: ESCÁNER ANTI-PIRÁMIDE (WFDSA / FTC) -->
       <section class="panel-card compliance-card">
         <div class="panel-header">
           <div>
@@ -580,14 +573,13 @@
 
         <ul class="audit-checklist" id="auditChecklist"></ul>
       </section>
-      <!-- TARJETA 3: CALCULADORA RÁPIDA DEL DISTRIBUIDOR -->
       <section class="panel-card simulator-card">
         <div class="panel-header">
           <div>
             <span class="step-badge">HERRAMIENTA AUXILIAR // CAMPO</span>
             <h2>Calculadora de Cheque del Distribuidor</h2>
           </div>
-          <button type="button" class="field-help-btn" data-help="calc_distribuidor" title="Explicar">🔊 ?</button>
+          <button type="button" class="field-help-btn" data-help="calc_distribuidor">🔊 ?</button>
         </div>
 
         <p class="panel-subtitle">
@@ -625,14 +617,13 @@
         </div>
 
         <button type="button" class="btn-primary full-width" id="btnExportReport">
-          EXPORTAR DICTAMEN ACTUARIAL (REPORTE)
+          EXPORTAR DICTAMEN ACTUARIAL (JSON)
         </button>
       </section>
 
     </aside>
   </main>
 
-  <!-- MODAL DE AYUDA EXPLICATIVA CON VOZ -->
   <div class="palantir-modal" id="helpModal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -660,7 +651,27 @@
     </div>
   </div>
 
-  <!-- PIE DE PÁGINA OBLIGATORIO TECHREP SRL -->
+  <div class="palantir-modal master-plan-modal" id="masterPlanModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog master-dialog">
+      <div class="modal-header master-header-bar">
+        <div>
+          <span class="step-badge" id="masterDocSubtitle">DOCUMENTO MAESTRO GENERADO // TECHREP SRL</span>
+          <h3 id="masterDocTitle">Plan de Compensación Corporativo</h3>
+        </div>
+        <div class="master-header-actions">
+          <div class="doc-version-switcher">
+            <button type="button" class="doc-ver-btn active" data-docver="commercial" id="btnVerCommercial">VERSIÓN COMERCIAL (RED)</button>
+            <button type="button" class="doc-ver-btn" data-docver="corporate" id="btnVerCorporate">VERSIÓN ACTUARIAL / LEGAL</button>
+          </div>
+          <button type="button" class="btn-secondary btn-sm" id="btnSpeakMasterSummary">🔊 ESCUCHAR DICTAMEN</button>
+          <button type="button" class="btn-primary btn-sm" id="btnPrintMasterPlan">🖨 IMPRIMIR / GUARDAR PDF</button>
+          <button type="button" class="modal-close" id="btnCloseMasterModal" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+      <div class="modal-body master-doc-body" id="masterPlanContent"></div>
+    </div>
+  </div>
+
   <footer class="palantir-footer">
     <div class="footer-left">
       <span>FÁBRICA DE PLANES DE COMPENSACIÓN // ACTUARIAL &amp; WFDSA COMPLIANCE</span>
@@ -673,7 +684,10 @@
   <script src="data.js"></script>
   <script src="voice.js"></script>
   <script src="engine.js"></script>
+  <script src="planBuilder.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
+
+
 
